@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEX Training Guide — Retirement Protectors, Inc.</title>
+<style>
+  /* ===== RESET & BASE ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #0f172a;
+    --bg-card:   #1e293b;
+    --bg-hover:  #334155;
+    --text:      #e2e8f0;
+    --text-dim:  #94a3b8;
+    --accent:    #4a7ab5;
+    --accent-lt: #5b8ec9;
+    --accent-bg: rgba(74, 122, 181, 0.12);
+    --green:     #22c55e;
+    --amber:     #f59e0b;
+    --red:       #ef4444;
+    --border:    #334155;
+    --radius:    10px;
+    --shadow:    0 4px 24px rgba(0,0,0,0.35);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    background: linear-gradient(135deg, #0f172a 0%, #1a2f50 40%, #4a7ab5 100%);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    border-bottom: 2px solid var(--accent);
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(74,122,181,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #e2e8f0, #4a7ab5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+  }
+  .header .subtitle {
+    color: var(--text-dim);
+    font-size: 1.15rem;
+    margin-top: 0.5rem;
+    font-weight: 400;
+    position: relative;
+  }
+  .header .badge {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.35rem 1rem;
+    border-radius: 20px;
+    background: var(--accent-bg);
+    border: 1px solid var(--accent);
+    color: var(--accent-lt);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    position: relative;
+  }
+
+  /* ===== TABS ===== */
+  .tabs-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+  }
+
+  .tab-nav {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid var(--border);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) var(--bg-card);
+  }
+  .tab-nav::-webkit-scrollbar { height: 4px; }
+  .tab-nav::-webkit-scrollbar-track { background: var(--bg-card); }
+  .tab-nav::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 0.85rem 1.4rem;
+    border: none;
+    background: transparent;
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn:hover {
+    color: var(--text);
+    background: var(--accent-bg);
+  }
+  .tab-btn.active {
+    color: var(--accent-lt);
+    border-bottom-color: var(--accent);
+    background: var(--accent-bg);
+  }
+
+  .tab-panel {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+  .tab-panel.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== CONTENT ===== */
+  .tab-content {
+    padding-top: 2rem;
+  }
+
+  h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+  h2 .accent { color: var(--accent-lt); }
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent-lt);
+    margin: 2rem 0 0.75rem;
+  }
+
+  p { margin-bottom: 1rem; color: var(--text-dim); }
+  p strong { color: var(--text); }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+
+  /* ===== CALLOUT / TIP ===== */
+  .callout {
+    background: var(--accent-bg);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0;
+  }
+  .callout .callout-title {
+    font-weight: 700;
+    color: var(--accent-lt);
+    margin-bottom: 0.25rem;
+    font-size: 0.95rem;
+  }
+  .callout p { margin: 0; font-size: 0.95rem; }
+
+  .callout.warning {
+    border-left-color: var(--amber);
+    background: rgba(245,158,11,0.08);
+  }
+  .callout.warning .callout-title { color: var(--amber); }
+
+  .callout.success {
+    border-left-color: var(--green);
+    background: rgba(34,197,94,0.08);
+  }
+  .callout.success .callout-title { color: var(--green); }
+
+  /* ===== STEPS ===== */
+  .steps { counter-reset: step; list-style: none; margin: 1rem 0 1.5rem; }
+  .steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 0.75rem 0 0.75rem 3.5rem;
+    margin-bottom: 0.5rem;
+    border-left: 2px solid var(--border);
+    margin-left: 1rem;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: -14px;
+    top: 0.65rem;
+    width: 28px;
+    height: 28px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .steps li strong { color: var(--text); }
+  .steps li p { margin: 0.25rem 0 0; font-size: 0.93rem; }
+
+  /* ===== SCREENSHOTS ===== */
+  .screenshot-wrap {
+    margin: 1.5rem 0;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .screenshot-wrap .caption {
+    padding: 0.6rem 1rem;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .screenshot-wrap .caption .dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
+  }
+  .screenshot-wrap a {
+    display: block;
+    cursor: zoom-in;
+  }
+  .screenshot-wrap img {
+    width: 100%;
+    display: block;
+    transition: opacity 0.2s;
+  }
+  .screenshot-wrap a:hover img {
+    opacity: 0.9;
+  }
+
+  /* ===== STAGE BADGES ===== */
+  .stage-flow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 1rem 0 1.5rem;
+  }
+  .stage-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.4rem 0.85rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+  .stage-badge .count {
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.75rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 10px;
+    font-weight: 700;
+  }
+  .stage-arrow {
+    color: var(--text-dim);
+    font-size: 1.1rem;
+  }
+
+  /* ===== TASK GROUPS TABLE ===== */
+  .task-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+  }
+  .task-table th {
+    text-align: left;
+    padding: 0.7rem 1rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--accent-lt);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .task-table td {
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--border);
+    font-size: 0.93rem;
+    color: var(--text-dim);
+    vertical-align: top;
+  }
+  .task-table tr:hover td {
+    background: var(--accent-bg);
+  }
+
+  /* ===== TERM GRID ===== */
+  .term-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  .term-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.25rem;
+    transition: border-color 0.2s;
+  }
+  .term-card:hover { border-color: var(--accent); }
+  .term-card .term {
+    font-weight: 700;
+    color: var(--accent-lt);
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+  }
+  .term-card .def {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    line-height: 1.5;
+  }
+
+  /* ===== DEX TABS (within tab 5) ===== */
+  .dex-tab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  .dex-tab-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .dex-tab-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .dex-tab-card .icon {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  .dex-tab-card .name {
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+  .dex-tab-card .desc {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    line-height: 1.4;
+  }
+
+  /* ===== STAT BOXES ===== */
+  .stat-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin: 1.5rem 0;
+  }
+  .stat-box {
+    flex: 1;
+    min-width: 140px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    text-align: center;
+  }
+  .stat-box .num {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--accent-lt);
+    line-height: 1;
+  }
+  .stat-box .label {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    margin-top: 0.35rem;
+    font-weight: 500;
+  }
+
+  /* ===== LIGHTBOX ===== */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0,0,0,0.92);
+    justify-content: center;
+    align-items: center;
+    cursor: zoom-out;
+    animation: fadeIn 0.2s;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 95vw;
+    max-height: 92vh;
+    border-radius: 6px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+  .lightbox-close:hover { background: rgba(255,255,255,0.2); }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-top: 2rem;
+  }
+  .footer .company {
+    font-weight: 700;
+    color: var(--text);
+  }
+  .footer .tagline {
+    color: var(--accent-lt);
+    font-style: italic;
+    margin-top: 0.25rem;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 700px) {
+    .header h1 { font-size: 1.8rem; }
+    .tab-btn { padding: 0.7rem 0.9rem; font-size: 0.85rem; }
+    .tabs-wrapper { padding: 1rem 1rem 2rem; }
+    .stat-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <h1>DEX Training Guide</h1>
+  <div class="subtitle">Document Efficiency for the Gradient Transition</div>
+  <div class="badge">For Nikki Gray &amp; Angelique &mdash; RPI Service Division</div>
+</header>
+
+<!-- ===== TABS ===== -->
+<div class="tabs-wrapper">
+  <nav class="tab-nav" role="tablist">
+    <button class="tab-btn active" data-tab="overview" role="tab">Overview</button>
+    <button class="tab-btn" data-tab="pipeline" role="tab">The Pipeline</button>
+    <button class="tab-btn" data-tab="working" role="tab">Working a Case</button>
+    <button class="tab-btn" data-tab="generate" role="tab">Generate Kit</button>
+    <button class="tab-btn" data-tab="dexcenter" role="tab">DEX Doc Center</button>
+    <button class="tab-btn" data-tab="reference" role="tab">Quick Reference</button>
+  </nav>
+
+  <!-- ===================== TAB 1: OVERVIEW ===================== -->
+  <div class="tab-panel active" id="tab-overview" role="tabpanel">
+    <div class="tab-content">
+      <h2>What is <span class="accent">DEX</span>?</h2>
+      <p>
+        <strong>DEX</strong> stands for <strong>Document Efficiency Engine</strong>. It is the system that automates
+        form assembly, document tracking, and compliance packaging for the Signal-to-Gradient transition.
+        Instead of manually hunting for forms, filling them out, and hoping you picked the right ones,
+        DEX does the thinking for you.
+      </p>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="num">60</div>
+          <div class="label">Active Cases</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">103</div>
+          <div class="label">Accounts</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">$500K+</div>
+          <div class="label">AUM in Motion</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">66</div>
+          <div class="label">Forms in Library</div>
+        </div>
+      </div>
+
+      <h3>Where to Find DEX</h3>
+      <p>
+        DEX lives inside <strong>ProDashX</strong> as an App in the sidebar under the <strong>Apps</strong> section.
+        You access it the same way you access any other ProDashX feature &mdash; just click it in the left nav.
+      </p>
+
+      <div class="screenshot-wrap">
+        <div class="caption"><span class="dot"></span>ProDashX Home &mdash; DEX in the Sidebar</div>
+        <a href="01-prodash-home.png" class="lightbox-trigger">
+          <img src="01-prodash-home.png" alt="ProDashX main contacts list showing DEX in sidebar under Apps" loading="lazy">
+        </a>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Why This Matters</div>
+        <p>
+          Every account moving from Signal to Gradient needs specific paperwork &mdash; transfer forms, LOPAs,
+          new account applications. The wrong form or a missing signature means a NIGO (Not In Good Order) rejection
+          and delays. DEX eliminates that risk by automatically selecting the exact right forms for each account type.
+        </p>
+      </div>
+
+      <h3>How DEX Fits Into Your Workflow</h3>
+      <div class="card">
+        <ol class="steps">
+          <li>
+            <strong>A case enters the NBX Investments pipeline</strong>
+            <p>Each case represents one client with accounts that need to transfer.</p>
+          </li>
+          <li>
+            <strong>You work the case through pipeline stages</strong>
+            <p>Intake, suitability review, QC, and submission &mdash; each stage has specific tasks to complete.</p>
+          </li>
+          <li>
+            <strong>DEX generates the form kit</strong>
+            <p>Click one button, and DEX assembles the exact forms needed based on account type and platform.</p>
+          </li>
+          <li>
+            <strong>Package goes out for signature</strong>
+            <p>The assembled kit becomes a signature-ready package via DocuSign.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TAB 2: THE PIPELINE ===================== -->
+  <div class="tab-panel" id="tab-pipeline" role="tabpanel">
+    <div class="tab-content">
+      <h2>The <span class="accent">NBX Investments</span> Pipeline</h2>
+      <p>
+        The NBX Investments pipeline is a Kanban board that tracks every case from the moment
+        it enters the system until it is fully funded at Gradient. You will see all 60 cases
+        organized across six stages.
+      </p>
+
+      <div class="screenshot-wrap">
+        <div class="caption"><span class="dot"></span>NBX Investments Pipeline &mdash; Kanban Board View</div>
+        <a href="02-nbx-pipeline-board.png" class="lightbox-trigger">
+          <img src="02-nbx-pipeline-board.png" alt="NBX Investments Kanban board with 60 cases across 6 stages" loading="lazy">
+        </a>
+      </div>
+
+      <h3>The 6 Stages</h3>
+      <div class="stage-flow">
+        <span class="stage-badge">New <span class="count">31</span></span>
+        <span class="stage-arrow">&rarr;</span>
+        <span class="stage-badge">Intake <span class="count">15</span></span>
+        <span class="stage-arrow">&rarr;</span>
+        <span class="stage-badge">Suitability <span class="count">1</span></span>
+        <span class="stage-arrow">&rarr;</span>
+        <span class="stage-badge">QC Review <span class="count">3</span></span>
+        <span class="stage-arrow">&rarr;</span>
+        <span class="stage-badge">Ready to Submit <span class="count">5</span></span>
+        <span class="stage-arrow">&rarr;</span>
+        <span class="stage-badge">Submitted <span class="count">5</span></span>
+        <span class="stage-arrow">&rarr;</span>
+        <span class="stage-badge" style="border-color: var(--green); color: var(--green);">Funded</span>
+      </div>
+
+      <div class="card">
+        <table class="task-table">
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>What Happens Here</th>
+              <th>Who Owns It</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>New</strong></td>
+              <td>Case has been created but no work has started. Client and account data is loaded.</td>
+              <td>System / Intake</td>
+            </tr>
+            <tr>
+              <td><strong>Intake</strong></td>
+              <td>Verify client information is complete and accurate. Confirm account details, beneficiaries, and registration types.</td>
+              <td>Nikki / Angelique</td>
+            </tr>
+            <tr>
+              <td><strong>Suitability</strong></td>
+              <td>Suitability review for investment recommendations. Ensure the transfer is in the client's best interest.</td>
+              <td>Advisor / Compliance</td>
+            </tr>
+            <tr>
+              <td><strong>QC Review</strong></td>
+              <td>Quality control check. All documents reviewed for completeness, accuracy, and compliance. This is the last stop before submission.</td>
+              <td>Nikki / Angelique</td>
+            </tr>
+            <tr>
+              <td><strong>Ready to Submit</strong></td>
+              <td>All forms complete, all signatures collected, everything verified. Package is assembled and ready to send to Gradient.</td>
+              <td>Nikki / Angelique</td>
+            </tr>
+            <tr>
+              <td><strong>Submitted</strong></td>
+              <td>Package has been submitted to Gradient for processing. Awaiting carrier confirmation and funding.</td>
+              <td>Gradient / Carrier</td>
+            </tr>
+            <tr>
+              <td style="color: var(--green);"><strong>Funded</strong></td>
+              <td>Transfer is complete. Money has moved. Case is closed.</td>
+              <td>System</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout warning">
+        <div class="callout-title">Gated Stages</div>
+        <p>
+          Some stages are <strong>gated</strong> (you'll see a lock icon). A case cannot move to the next
+          stage until all required tasks in the current stage are completed. This prevents incomplete packages
+          from being submitted. If a card won't move, check the task list &mdash; something is still unchecked.
+        </p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Tip: Sorting and Filtering</div>
+        <p>
+          You can click column headers or use the search bar to find a specific client quickly.
+          Cards show the client name, account type, and current task progress at a glance.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TAB 3: WORKING A CASE ===================== -->
+  <div class="tab-panel" id="tab-working" role="tabpanel">
+    <div class="tab-content">
+      <h2>Working a <span class="accent">Case</span></h2>
+      <p>
+        When you click on a case card in the pipeline, you open that case's <strong>pipeline instance</strong>.
+        This is where all the detail lives &mdash; the task checklist, documents, notes, and everything needed
+        to move the case forward.
+      </p>
+
+      <div class="screenshot-wrap">
+        <div class="caption"><span class="dot"></span>Barbara Budd &mdash; Pipeline Instance (Task Checklist)</div>
+        <a href="03-budd-pipeline-instance.png" class="lightbox-trigger">
+          <img src="03-budd-pipeline-instance.png" alt="Barbara Budd pipeline instance showing task checklist" loading="lazy">
+        </a>
+      </div>
+
+      <h3>Step by Step: Working a Case</h3>
+      <div class="card">
+        <ol class="steps">
+          <li>
+            <strong>Open the pipeline board</strong>
+            <p>Navigate to the NBX Investments pipeline from the sidebar. You will see the Kanban board.</p>
+          </li>
+          <li>
+            <strong>Click on a case card</strong>
+            <p>Find the client you need to work on and click their card. This opens the pipeline instance detail view.</p>
+          </li>
+          <li>
+            <strong>Review the task groups</strong>
+            <p>Each case has organized task groups. Work through them in order, checking off items as you verify or complete each one.</p>
+          </li>
+          <li>
+            <strong>Complete all tasks in the current stage</strong>
+            <p>Every checkbox must be checked before the case can advance. If something is missing or wrong, resolve it before checking it off.</p>
+          </li>
+          <li>
+            <strong>Advance the case</strong>
+            <p>Once all tasks are complete, the case can be moved to the next stage. Gated stages enforce this automatically.</p>
+          </li>
+        </ol>
+      </div>
+
+      <h3>The 4 Task Groups</h3>
+      <p>Every case instance has four task groups. Here is what each one covers and what you should be looking for.</p>
+
+      <div class="card">
+        <table class="task-table">
+          <thead>
+            <tr>
+              <th>Task Group</th>
+              <th>What You Are Checking</th>
+              <th>Examples</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Compliance Checks</strong></td>
+              <td>Regulatory and suitability requirements are met. The transfer is appropriate for this client.</td>
+              <td>Suitability form signed, risk tolerance documented, client acknowledged transfer implications</td>
+            </tr>
+            <tr>
+              <td><strong>Final Approval</strong></td>
+              <td>Authorized parties have signed off. All required approvals are in place.</td>
+              <td>Advisor approval, supervisor sign-off, compliance clearance</td>
+            </tr>
+            <tr>
+              <td><strong>Data Completeness</strong></td>
+              <td>All required data fields are populated. Nothing is blank or incorrect.</td>
+              <td>Account number, registration type, beneficiary info, SSN on file, address verified</td>
+            </tr>
+            <tr>
+              <td><strong>Document Integrity</strong></td>
+              <td>All forms are present, correctly filled out, signed, and dated. No missing pages.</td>
+              <td>Transfer form present, LPOA signed, new account app complete, all pages included</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout success">
+        <div class="callout-title">Pro Tip: Work Top to Bottom</div>
+        <p>
+          Start with <strong>Data Completeness</strong> first. If the data is wrong, everything else will need to be redone.
+          Then move to <strong>Document Integrity</strong>, then <strong>Compliance Checks</strong>, and finish with
+          <strong>Final Approval</strong>. This saves you from rework.
+        </p>
+      </div>
+
+      <div class="callout warning">
+        <div class="callout-title">If Something Is Wrong</div>
+        <p>
+          Do NOT check the box and move on. Leave it unchecked, add a note to the case describing the issue,
+          and flag it. The case will stay in its current stage until the issue is resolved. This is exactly
+          how it should work &mdash; it protects both you and the client.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TAB 4: GENERATE KIT ===================== -->
+  <div class="tab-panel" id="tab-generate" role="tabpanel">
+    <div class="tab-content">
+      <h2><span class="accent">Generate Kit</span> &mdash; The New DEX Feature</h2>
+      <p>
+        This is the feature that saves you the most time. Instead of manually figuring out which
+        forms are needed for a specific account transfer, DEX does it automatically. One button.
+        Right forms. Every time.
+      </p>
+
+      <div class="screenshot-wrap">
+        <div class="caption"><span class="dot"></span>Barbara Budd Contact Detail &mdash; "Generate Kit" Button (top right, next to AI3)</div>
+        <a href="05-contact-budd.png" class="lightbox-trigger">
+          <img src="05-contact-budd.png" alt="Barbara Budd contact detail showing Generate Kit button" loading="lazy">
+        </a>
+      </div>
+
+      <h3>How to Generate a Kit</h3>
+      <div class="card">
+        <ol class="steps">
+          <li>
+            <strong>Go to the Contact Detail page</strong>
+            <p>Find the client in ProDashX (search or browse contacts). Click to open their profile.</p>
+          </li>
+          <li>
+            <strong>Click the "Generate Kit" button</strong>
+            <p>It is in the header area at the top of the contact detail page, right next to the AI3 button. Look for the blue button labeled <strong>Generate Kit</strong>.</p>
+          </li>
+          <li>
+            <strong>Select the platform</strong>
+            <p>Choose where the account is going:</p>
+            <p><strong>GWM</strong> (Gradient Wealth Management) &mdash; for advisory/RIA accounts<br>
+               <strong>Schwab</strong> &mdash; for custodial accounts held at Schwab via Gradient</p>
+          </li>
+          <li>
+            <strong>Select the registration type</strong>
+            <p>What kind of account is this? Examples:</p>
+            <p><strong>Traditional IRA</strong>, <strong>Roth IRA</strong>, <strong>Joint WROS</strong>, <strong>Individual</strong>, <strong>Trust</strong>, etc.</p>
+          </li>
+          <li>
+            <strong>Select the account action</strong>
+            <p>What are we doing with this account?</p>
+            <p><strong>LPOA</strong> (Limited Power of Attorney) &mdash; we are taking advisory authority<br>
+               <strong>Transfer</strong> &mdash; moving the account from Signal to Gradient<br>
+               <strong>New Account</strong> &mdash; opening a brand new account</p>
+          </li>
+          <li>
+            <strong>Click Generate</strong>
+            <p>DEX's 5-layer rule engine evaluates your selections and assembles the exact form kit.
+               For example, a GWM Traditional IRA Transfer might pull <strong>18 forms</strong> automatically.</p>
+          </li>
+          <li>
+            <strong>Review and download the kit</strong>
+            <p>The assembled kit is ready for review. Check that everything looks right, then proceed to signature collection.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">How the Rule Engine Works</div>
+        <p>
+          DEX uses a <strong>5-layer rule engine</strong> to select forms. It evaluates:
+          (1) Platform (GWM vs Schwab),
+          (2) Registration type (IRA, Joint, Trust, etc.),
+          (3) Account action (LPOA, Transfer, New),
+          (4) Client-specific data (state of residence, account value thresholds), and
+          (5) Compliance requirements (suitability forms, disclosures).
+          You don't need to understand the rules &mdash; just trust the output and verify it looks right.
+        </p>
+      </div>
+
+      <div class="callout warning">
+        <div class="callout-title">Important: Always Review the Kit</div>
+        <p>
+          DEX picks the right forms automatically, but <strong>you should still review the output</strong>.
+          If something looks off &mdash; a form you don't expect, or one that seems missing &mdash; flag it.
+          The rule engine is smart, but edge cases exist, and your experience is the final quality check.
+        </p>
+      </div>
+
+      <h3>Common Kit Configurations</h3>
+      <div class="card">
+        <table class="task-table">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Registration</th>
+              <th>Action</th>
+              <th>Approx. Forms</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>GWM</td>
+              <td>Traditional IRA</td>
+              <td>Transfer</td>
+              <td>~18 forms</td>
+            </tr>
+            <tr>
+              <td>GWM</td>
+              <td>Roth IRA</td>
+              <td>Transfer</td>
+              <td>~16 forms</td>
+            </tr>
+            <tr>
+              <td>GWM</td>
+              <td>Joint WROS</td>
+              <td>LPOA</td>
+              <td>~12 forms</td>
+            </tr>
+            <tr>
+              <td>Schwab</td>
+              <td>Individual</td>
+              <td>New Account</td>
+              <td>~8 forms</td>
+            </tr>
+            <tr>
+              <td>Schwab</td>
+              <td>Trust</td>
+              <td>Transfer</td>
+              <td>~14 forms</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size: 0.85rem; color: var(--text-dim); margin-top: 0.75rem;">
+          Form counts are approximate and depend on client-specific factors. The rule engine adjusts automatically.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TAB 5: DEX DOC CENTER ===================== -->
+  <div class="tab-panel" id="tab-dexcenter" role="tabpanel">
+    <div class="tab-content">
+      <h2>The <span class="accent">DEX Doc Center</span></h2>
+      <p>
+        DEX also has its own dedicated module accessible from the ProDashX sidebar under <strong>Apps</strong>.
+        This is the full Document Efficiency center &mdash; where you can browse forms, build kits manually,
+        and track every package through its lifecycle.
+      </p>
+
+      <div class="screenshot-wrap">
+        <div class="caption"><span class="dot"></span>DEX Module in ProDashX</div>
+        <a href="04-dex-module.png" class="lightbox-trigger">
+          <img src="04-dex-module.png" alt="DEX module inside ProDashX" loading="lazy">
+        </a>
+      </div>
+
+      <h3>The 4 Tabs</h3>
+      <div class="dex-tab-grid">
+        <div class="dex-tab-card">
+          <span class="icon" aria-hidden="true" style="color: var(--accent-lt);">&#9776;</span>
+          <div class="name">Pipeline</div>
+          <div class="desc">Status overview of all active cases. See where every case sits across the pipeline stages at a glance.</div>
+        </div>
+        <div class="dex-tab-card">
+          <span class="icon" aria-hidden="true" style="color: var(--accent-lt);">&#128196;</span>
+          <div class="name">Form Library</div>
+          <div class="desc">All 66 forms in the system. Browse by platform, category, or search by name. View form details and requirements.</div>
+        </div>
+        <div class="dex-tab-card">
+          <span class="icon" aria-hidden="true" style="color: var(--accent-lt);">&#128295;</span>
+          <div class="name">Kit Builder</div>
+          <div class="desc">Build a form kit from scratch. For edge cases where the auto-generator needs manual override. Select individual forms and assemble.</div>
+        </div>
+        <div class="dex-tab-card">
+          <span class="icon" aria-hidden="true" style="color: var(--accent-lt);">&#128230;</span>
+          <div class="name">Tracker</div>
+          <div class="desc">Package lifecycle tracking. From kit generation through DocuSign to submission. See who signed, when, and what is still outstanding.</div>
+        </div>
+      </div>
+
+      <h3>When to Use Each Tab</h3>
+      <div class="card">
+        <table class="task-table">
+          <thead>
+            <tr>
+              <th>Tab</th>
+              <th>Use When...</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pipeline</strong></td>
+              <td>You want a bird's eye view of all active cases and their current stage. Great for morning standup or checking overall progress.</td>
+            </tr>
+            <tr>
+              <td><strong>Form Library</strong></td>
+              <td>You need to look up a specific form, check its requirements, or see what forms exist for a given platform or registration type.</td>
+            </tr>
+            <tr>
+              <td><strong>Kit Builder</strong></td>
+              <td>The auto-generator doesn't cover an unusual account type, or you need to add/remove forms from a standard kit. Rare, but it is there when you need it.</td>
+            </tr>
+            <tr>
+              <td><strong>Tracker</strong></td>
+              <td>You need to check the status of a package that was sent for signatures. Who has signed? Who hasn't? Is it stuck somewhere?</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">Tip: Start with Pipeline</div>
+        <p>
+          When you first open DEX each day, start on the <strong>Pipeline</strong> tab. It gives you the
+          quickest picture of what needs attention. From there, click into specific cases or jump to other
+          tabs as needed.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TAB 6: QUICK REFERENCE ===================== -->
+  <div class="tab-panel" id="tab-reference" role="tabpanel">
+    <div class="tab-content">
+      <h2><span class="accent">Quick Reference</span> Cheat Sheet</h2>
+      <p>
+        Keep this open as a reference while you work. These are the key terms, shortcuts, and reminders
+        you will use every day.
+      </p>
+
+      <h3>Key Terms</h3>
+      <div class="term-grid">
+        <div class="term-card">
+          <div class="term">Kit</div>
+          <div class="def">A set of forms assembled for one specific transaction. Example: "GWM Traditional IRA Transfer kit" = the 18 forms needed for that specific account move.</div>
+        </div>
+        <div class="term-card">
+          <div class="term">Package</div>
+          <div class="def">A completed kit that is ready for (or has been sent for) signature collection. A kit becomes a package when it is finalized and sent to DocuSign.</div>
+        </div>
+        <div class="term-card">
+          <div class="term">Rule Engine</div>
+          <div class="def">The 5-layer system that automatically selects the right forms. Evaluates platform, registration type, account action, client data, and compliance requirements.</div>
+        </div>
+        <div class="term-card">
+          <div class="term">NIGO</div>
+          <div class="def"><strong>Not In Good Order</strong>. When submitted paperwork is rejected because something is wrong &mdash; missing form, wrong signature, incomplete data. DEX exists to prevent these.</div>
+        </div>
+        <div class="term-card">
+          <div class="term">LPOA</div>
+          <div class="def"><strong>Limited Power of Attorney</strong>. Grants advisory authority over a client's account. One of the three account actions in DEX (along with Transfer and New Account).</div>
+        </div>
+        <div class="term-card">
+          <div class="term">GWM</div>
+          <div class="def"><strong>Gradient Wealth Management</strong>. The RIA (Registered Investment Advisor) platform. Advisory accounts go here.</div>
+        </div>
+        <div class="term-card">
+          <div class="term">DocuSign</div>
+          <div class="def">Electronic signature platform. Once a kit is assembled into a package, it goes through DocuSign for client and advisor signatures.</div>
+        </div>
+        <div class="term-card">
+          <div class="term">Pipeline Instance</div>
+          <div class="def">The detail view for a single case. Shows all task groups, progress, notes, and documents for that client's transfer.</div>
+        </div>
+        <div class="term-card">
+          <div class="term">Gated Stage</div>
+          <div class="def">A pipeline stage that requires all tasks to be completed before the case can advance. Shown with a lock icon. Prevents incomplete work from moving forward.</div>
+        </div>
+        <div class="term-card">
+          <div class="term">Signal</div>
+          <div class="def">The outgoing IMO (Insurance Marketing Organization) for life/annuity business. Being replaced by Gradient.</div>
+        </div>
+        <div class="term-card">
+          <div class="term">Gradient</div>
+          <div class="def">The incoming IMO for life/annuity + BD (Broker Dealer) relationship. All accounts are transferring here. Schwab is the RIA custodian on the Gradient side.</div>
+        </div>
+        <div class="term-card">
+          <div class="term">Registration Type</div>
+          <div class="def">How an account is legally titled: Traditional IRA, Roth IRA, Joint WROS, Individual, Trust, etc. Determines which forms are needed.</div>
+        </div>
+      </div>
+
+      <h3>Daily Workflow Checklist</h3>
+      <div class="card">
+        <ol class="steps">
+          <li>
+            <strong>Open ProDashX and check the Pipeline tab in DEX</strong>
+            <p>See which cases need attention today. Focus on cases closest to submission first.</p>
+          </li>
+          <li>
+            <strong>Work cases in QC Review and Ready to Submit first</strong>
+            <p>These are the closest to completion. Getting them across the finish line is the highest priority.</p>
+          </li>
+          <li>
+            <strong>For new cases in Intake: verify data completeness</strong>
+            <p>Check client info, account details, beneficiaries. Fix anything that is wrong before moving on.</p>
+          </li>
+          <li>
+            <strong>Generate kits for cases that are ready</strong>
+            <p>Use the Generate Kit button on the contact detail page. Review the output.</p>
+          </li>
+          <li>
+            <strong>Check the Tracker for outstanding signatures</strong>
+            <p>Follow up on packages that have been sent but not fully signed.</p>
+          </li>
+        </ol>
+      </div>
+
+      <h3>Quick Navigation</h3>
+      <div class="card">
+        <table class="task-table">
+          <thead>
+            <tr>
+              <th>I Want To...</th>
+              <th>Go Here</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>See all active cases</td>
+              <td>DEX Doc Center &rarr; Pipeline tab</td>
+            </tr>
+            <tr>
+              <td>Work a specific case</td>
+              <td>NBX Investments pipeline &rarr; Click the client card</td>
+            </tr>
+            <tr>
+              <td>Generate forms for a client</td>
+              <td>Contact Detail &rarr; Generate Kit button (top right)</td>
+            </tr>
+            <tr>
+              <td>Look up a specific form</td>
+              <td>DEX Doc Center &rarr; Form Library tab</td>
+            </tr>
+            <tr>
+              <td>Build a custom kit manually</td>
+              <td>DEX Doc Center &rarr; Kit Builder tab</td>
+            </tr>
+            <tr>
+              <td>Check if a package has been signed</td>
+              <td>DEX Doc Center &rarr; Tracker tab</td>
+            </tr>
+            <tr>
+              <td>Find a client's profile</td>
+              <td>ProDashX &rarr; Contacts (search by name)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout success">
+        <div class="callout-title">You Have Got This</div>
+        <p>
+          DEX was built to make your work faster and more accurate. The system does the heavy lifting on
+          form selection. Your expertise is the final quality check. If anything feels off or you have
+          questions, reach out &mdash; that is what the team is here for.
+        </p>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /.tabs-wrapper -->
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" aria-label="Close">&times;</button>
+  <img src="" alt="Full size screenshot">
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="company">Retirement Protectors, Inc.</div>
+  <div class="tagline">We're Your People&trade;</div>
+</footer>
+
+<script>
+(function() {
+  // ===== TAB SWITCHING =====
+  const btns   = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.tab-panel');
+
+  btns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var target = btn.getAttribute('data-tab');
+
+      btns.forEach(function(b) { b.classList.remove('active'); });
+      panels.forEach(function(p) { p.classList.remove('active'); });
+
+      btn.classList.add('active');
+      document.getElementById('tab-' + target).classList.add('active');
+
+      // Scroll tab nav to show active button
+      btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    });
+  });
+
+  // ===== LIGHTBOX =====
+  var lightbox  = document.getElementById('lightbox');
+  var lbImg     = lightbox.querySelector('img');
+  var lbClose   = lightbox.querySelector('.lightbox-close');
+  var triggers  = document.querySelectorAll('.lightbox-trigger');
+
+  triggers.forEach(function(a) {
+    a.addEventListener('click', function(e) {
+      e.preventDefault();
+      lbImg.src = a.getAttribute('href');
+      lbImg.alt = a.querySelector('img').alt;
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+    lbImg.src = '';
+  }
+
+  lbClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function(e) {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+  });
+})();
+</script>
+</body>
+</html>
